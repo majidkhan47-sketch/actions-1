@@ -8,11 +8,17 @@ jobs:
         steps:
         - name: Checkout Report
           uses: actions/checkout@v7
-        - name: Welcome message
-          run: echo "My First Github Actions Job"
+        - name: List and Read Files #Welcome message
+          run: |
+            echo "My First Github Actions Job"
+            ls -litra
+            cat README.md
+
+        - name: Generate ASCII Artwork
+          run: cowsay -f dragon "Run for cover, I am a DRAGON.....ROAR" >> dragon.txt
+
+        #- name: List files
+        #  run: ls
         
-        - name: List files
-          run: ls
-        
-        - name: Read file
-          run: cat README.md
+        #- name: Read file
+        #  run: cat README.md
