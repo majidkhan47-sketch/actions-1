@@ -16,8 +16,8 @@ jobs:
     #  run: sleep 30
 
     - name: Upload Dragon text file
-    - uses: actions/upload-artifact@v7.0.2
-      with:
+    - uses: actions/upload-artifact@v7
+    with:
         name: dragon-text-file
         path: dragon.txt
 
@@ -28,9 +28,9 @@ jobs:
     #- name: Sleep for 10 seconds
     #  run: sleep 10
     
-    - name: Download Dragon text file
-    - uses: actions/upload-artifact@v7.0.2
-      with:
+    - name: Upload Dragon text file
+    - uses: actions/download-artifact@v8.0.2
+    with:
         name: dragon-text-file
     
     - name: Test File Exists
