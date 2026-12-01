@@ -11,13 +11,10 @@ jobs:
         
     - name: Execute Cowsay CMD
       run: cowsay -f dragon "Run for cover, I am a DRAGON.....ROAR" >> dragon.txt
-        
-    #- name: Sleep for 30 seconds
-    #  run: sleep 30
 
     - name: Upload Dragon text file
     - uses: actions/upload-artifact@v7
-    with:
+      with:
         name: dragon-text-file
         path: dragon.txt
 
@@ -25,12 +22,10 @@ jobs:
     needs: build_job_1
     runs-on: ubuntu-latest         
     steps:
-    #- name: Sleep for 10 seconds
-    #  run: sleep 10
-    
+
     - name: Upload Dragon text file
     - uses: actions/download-artifact@v8.0.2
-    with:
+      with:
         name: dragon-text-file
     
     - name: Test File Exists
